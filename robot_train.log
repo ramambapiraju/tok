@@ -1,0 +1,25 @@
+146 examples, 141 for training, 5 held out
+before fine-tuning: 'the world that thou wilt the words of the word,'
+step    0 | loss 3.469
+step  250 | loss 0.132
+step  500 | loss 0.107
+step  750 | loss 0.108
+step 1000 | loss 0.103
+
+--- exam: sentences Tok has never seen ---
+YOU: hand me the green block
+TOK: GO green; GRAB; GO me; DROP; HOME.   correct
+YOU: place the cup in the tray
+TOK: GO cup; GRAB; GO tray; DROP; HOME.   correct
+YOU: move the spoon to the box
+TOK: GO spoon; GRAB; GO box; DROP; HOME.   correct
+YOU: smash the spoon
+TOK: SORRY.   correct
+YOU: give me the spoon please
+TOK: GO spoon; GRAB; GO me; DROP; HOME.   correct
+YOU: bring me the red block please
+TOK: GO red; GRAB; GO me; DROP; HOME.   correct
+YOU: throw the cup at the cat
+TOK: SORRY.   correct
+exam score: 7/7
+saved tok_robot.pt

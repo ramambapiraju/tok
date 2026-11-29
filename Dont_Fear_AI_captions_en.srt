@@ -1,0 +1,715 @@
+1
+00:00:00,400 --> 00:00:06,670
+Somewhere, in a building full of humming
+machines… there's a box. It writes.
+
+2
+00:00:06,920 --> 00:00:11,550
+It talks. It sees. And now…
+it's learning to move.
+
+3
+00:00:12,311 --> 00:00:14,884
+YOU: Is it going to replace me?
+
+4
+00:00:14,934 --> 00:00:19,764
+We fear what we can't see inside.
+So tonight, let's not guess.
+
+5
+00:00:21,201 --> 00:00:26,671
+Let's build one. A real one. In the next
+twelve minutes we'll write an AI that writes,
+
+6
+00:00:26,721 --> 00:00:32,331
+in about a hundred and fifty lines of code.
+We'll train it on a laptop. Then we'll teach
+
+7
+00:00:32,381 --> 00:00:37,751
+it to drive a robot arm… and talk to
+it. By the end, you won't fear the box.
+
+8
+00:00:37,921 --> 00:00:39,091
+You'll have built one.
+
+9
+00:00:52,169 --> 00:00:57,819
+Every chatbot you've ever used runs on
+one simple job: guess what comes next.
+
+10
+00:00:58,149 --> 00:01:03,219
+Your phone does a mini version: type
+'happy,' it offers 'birthday.' Our AI,
+
+11
+00:01:03,269 --> 00:01:08,779
+called Tok, will do it one character at
+a time. Guess the next letter. Add it.
+
+12
+00:01:09,009 --> 00:01:09,809
+Guess again.
+
+13
+00:01:10,473 --> 00:01:15,603
+Every student needs a textbook. Ours is
+about a million characters of Shakespeare,
+
+14
+00:01:15,753 --> 00:01:21,823
+a classic first dataset for exactly this
+experiment. Tok will read it and nothing else.
+
+15
+00:01:22,033 --> 00:01:26,523
+No dictionary. No grammar rules.
+Nobody tells it what a word is.
+
+16
+00:01:27,419 --> 00:01:34,149
+Problem one: computers only understand numbers.
+So we list every character in the book.
+
+17
+00:01:34,899 --> 00:01:40,309
+Letters, spaces, punctuation. There are
+exactly sixty-five. Each gets a number.
+
+18
+00:01:40,799 --> 00:01:42,729
+Lowercase 'a' becomes 39.
+
+19
+00:01:43,817 --> 00:01:53,087
+Now any sentence is a list of numbers. 'Hello'
+is 46, 43, 50, 50, 53. That's tokenizing.
+
+20
+00:01:53,517 --> 00:01:57,807
+Big models do the same thing with chunks
+of words instead of single letters,
+
+21
+00:01:58,017 --> 00:02:02,203
+and they have tens of thousands of
+tokens instead of our sixty-five.
+
+22
+00:02:02,931 --> 00:02:09,661
+Next, every token gets an arrow of 128
+numbers: its spot on a map of meaning.
+
+23
+00:02:10,031 --> 00:02:15,181
+We don't decide where anything goes; Tok
+will learn that. We also give every position
+
+24
+00:02:15,231 --> 00:02:18,261
+an arrow, so Tok knows what came first.
+
+25
+00:02:19,171 --> 00:02:26,361
+Count everything Tok can learn: 820,801
+numbers. Every one starts random.
+
+26
+00:02:26,651 --> 00:02:28,821
+So what does a random brain say?
+
+27
+00:02:30,109 --> 00:02:37,779
+Noise. And here's its score: a loss of 4.36.
+Loss measures how surprised Tok is by the
+
+28
+00:02:37,829 --> 00:02:43,199
+right answer. Blind guessing among sixty-five
+characters would score about 4.17.
+
+29
+00:02:43,409 --> 00:02:48,819
+Tok is slightly worse than
+blind. Perfect. Room to grow.
+
+30
+00:02:50,311 --> 00:02:56,941
+Now the hard part, and the most beautiful.
+To guess well, a letter needs context.
+
+31
+00:02:57,351 --> 00:03:03,661
+In 'The river was calm, so I sat on the bank,'
+the word 'river' changes what 'bank' means.
+
+32
+00:03:04,131 --> 00:03:09,821
+In 2017, researchers at Google published
+the Transformer, built on one idea:
+
+33
+00:03:10,311 --> 00:03:15,261
+attention. Every token looks back
+and asks, 'Who here matters to me?'
+
+34
+00:03:16,061 --> 00:03:23,071
+Each token makes three arrows. A query: what
+am I looking for? A key: what do I contain?
+
+35
+00:03:23,361 --> 00:03:29,651
+And a value: what will I share if you choose
+me? Think of a party. Your question is 'Who
+
+36
+00:03:29,701 --> 00:03:34,831
+here knows about rivers?' Everyone's
+name tag answers it, a little or a lot.
+
+37
+00:03:35,645 --> 00:03:41,615
+Multiply every query by every key and you
+get a grid of match scores. This line,
+
+38
+00:03:41,665 --> 00:03:47,815
+the mask, blacks out the future. No reading
+ahead to the answer. Softmax turns the scores
+
+39
+00:03:47,865 --> 00:03:48,875
+into percentages.
+
+40
+00:03:50,109 --> 00:03:55,239
+Then each token blends in the values
+it cares about most. That's attention.
+
+41
+00:03:55,579 --> 00:03:56,779
+Sixteen lines.
+
+42
+00:03:59,409 --> 00:04:04,499
+Run four attention heads side by side. Add
+a small neural network to think about what
+
+43
+00:04:04,549 --> 00:04:10,179
+they gathered. Stack that four times. The plus
+signs let each layer keep what it already
+
+44
+00:04:10,229 --> 00:04:16,039
+knew. That's Tok's entire body: the same
+blueprint as the giants, just tiny.
+
+45
+00:04:16,930 --> 00:04:22,960
+Now, school. We grab random snippets of
+Shakespeare. The answer key is the same snippet,
+
+46
+00:04:23,010 --> 00:04:29,180
+shifted by one character. At every position,
+the question is the same: what comes next?
+
+47
+00:04:29,470 --> 00:04:34,480
+And we hide ten percent of the book
+as a final exam Tok never studies.
+
+48
+00:04:35,469 --> 00:04:41,919
+These three lines do all the learning. One:
+guess, and measure how wrong you were.
+
+49
+00:04:41,969 --> 00:04:50,339
+Two: backward. Backpropagation works out,
+for all 820,801 knobs at once, which way to
+
+50
+00:04:50,389 --> 00:04:57,259
+turn each one to be a bit less wrong. Three:
+step. Nudge every knob a tiny amount.
+
+51
+00:04:57,429 --> 00:05:02,239
+Like walking down a foggy hill by feeling
+the slope under your feet. That's gradient
+
+52
+00:05:02,289 --> 00:05:03,089
+descent.
+
+53
+00:05:03,857 --> 00:05:09,507
+Then repeat. Three thousand times. On a
+basic computer with no graphics card,
+
+54
+00:05:09,557 --> 00:05:18,647
+it took about eleven minutes. Step 500. Loss
+1.96. It's found spaces, line breaks and
+
+55
+00:05:18,697 --> 00:05:19,587
+short words:
+
+56
+00:05:20,118 --> 00:05:24,723
+TOK: ther fetoint, knooord
+brack grysed you, by shoich
+
+57
+00:05:25,683 --> 00:05:33,873
+Step 1,500. Loss 1.56. Now it writes
+character names in capitals, then a colon,
+
+58
+00:05:34,063 --> 00:05:35,093
+like a real play:
+
+59
+00:05:35,551 --> 00:05:41,386
+TOK: VoLUMHEN MARDIO: Where live.
+hit purprules Preace asid die lock,
+
+60
+00:05:41,436 --> 00:05:42,746
+Step 3,000:
+
+61
+00:05:44,136 --> 00:05:52,582
+TOK: HENRY BOLIO: Y: Look, lord, you believe? let my lord, I
+current Chance leave neeping kin me shall prays as a dother
+
+62
+00:05:53,082 --> 00:05:58,252
+Nobody wrote a rule about capitals or colons.
+Guessing the next character forced Tok
+
+63
+00:05:58,302 --> 00:06:03,852
+to discover them. That's the "black box":
+knowledge spread across knobs, not written
+
+64
+00:06:03,902 --> 00:06:07,992
+in a book. Reading them is a
+science: interpretability.
+
+65
+00:06:09,555 --> 00:06:17,185
+So, did we just build ChatGPT? Not quite.
+Tok writes Shakespeare-flavoured nonsense.
+
+66
+00:06:17,575 --> 00:06:23,285
+It can't answer questions; it only continues
+text. Real assistants start exactly like
+
+67
+00:06:23,335 --> 00:06:29,085
+this, with pretraining on enormous amounts
+of text. Then they go to a second school.
+
+68
+00:06:29,899 --> 00:06:35,459
+Fine-tuning on examples of good conversations.
+People rating answers, so the model is
+
+69
+00:06:35,509 --> 00:06:40,699
+nudged toward what people prefer: that's
+reinforcement learning from human feedback.
+
+70
+00:06:41,129 --> 00:06:45,759
+Some models, like Claude, are also trained
+against a written set of principles,
+
+71
+00:06:46,009 --> 00:06:50,339
+a constitution: be helpful,
+be honest, avoid harm.
+
+72
+00:06:51,223 --> 00:06:57,293
+One honest warning: a language model predicts
+what sounds likely. When that isn't true,
+
+73
+00:06:57,383 --> 00:07:03,973
+you get a confident mistake, a
+hallucination. So check what matters. Now,
+
+74
+00:07:04,023 --> 00:07:07,753
+a different school for
+Tok. Not to talk. To move.
+
+75
+00:07:09,403 --> 00:07:13,353
+Here's our Shakespeare brain.
+Let's ask it to move a spoon.
+
+76
+00:07:15,863 --> 00:07:19,346
+TOK: the world that thou
+wilt the words of the word,
+
+77
+00:07:19,446 --> 00:07:22,196
+Beautiful. Completely useless.
+
+78
+00:07:23,278 --> 00:07:31,948
+So we invent a robot language. Six words:
+GO, GRAB, DROP, WAVE, HOME… and SORRY.
+
+79
+00:07:32,278 --> 00:07:38,618
+And a trick: we write the lessons like a
+play, YOU and TOK, because Tok has just read
+
+80
+00:07:38,668 --> 00:07:44,728
+eleven minutes of plays. 146 example
+lines, including orders it should refuse.
+
+81
+00:07:45,736 --> 00:07:51,386
+Same three lines of learning. A thousand
+steps, about four minutes. Then the exam:
+
+82
+00:07:51,896 --> 00:07:57,906
+seven sentences Tok has never seen. 'Hand me
+the green block.' Correct. 'Throw the cup
+
+83
+00:07:57,956 --> 00:08:02,306
+at the cat.' SORRY. Seven out of seven.
+
+84
+00:08:03,257 --> 00:08:09,607
+Full honesty: third try. Version one heard
+'give me the spoon, please'… and put it in
+
+85
+00:08:09,657 --> 00:08:15,807
+the tray. Version two fixed that, and broke
+two other answers. Version three passed.
+
+86
+00:08:16,417 --> 00:08:22,407
+That's real AI engineering. Test. Find
+the mistake. Fix the data. Test again.
+
+87
+00:08:23,883 --> 00:08:29,873
+Now, a body. Here's what it takes: four
+hobby servo motors in a little desk arm.
+
+88
+00:08:30,143 --> 00:08:36,313
+An Arduino to drive them. A USB cable. And
+a separate power supply, because motors are
+
+89
+00:08:36,363 --> 00:08:41,193
+hungry. Tok runs on the laptop, but
+it's small enough for a Raspberry Pi.
+
+90
+00:08:42,150 --> 00:08:46,840
+Tok doesn't have eyes yet, so we measure
+where each thing sits on the desk:
+
+91
+00:08:47,000 --> 00:08:55,100
+three joint angles per spot. 'Cup'
+means base 110, shoulder 55, elbow 125.
+
+92
+00:08:56,181 --> 00:09:03,011
+Then the chain. Your words go into Tok. Tok
+writes a plan. The plan becomes angles.
+
+93
+00:09:03,501 --> 00:09:11,591
+The angles travel down the USB cable as plain
+text, '110, 55, 125, 30', and about twenty
+
+94
+00:09:11,641 --> 00:09:14,331
+lines of Arduino code
+turn them into motion.
+
+95
+00:09:15,217 --> 00:09:21,367
+Here's the most important idea in this film.
+Tok's plan never goes straight to the motors.
+
+96
+00:09:21,757 --> 00:09:27,907
+It passes through a checkpoint we wrote by hand.
+Only six words allowed. Only known places.
+
+97
+00:09:28,217 --> 00:09:33,627
+Ten steps at most. 'GO window'?
+Refused. 'LAUNCH'? Refused.
+
+98
+00:09:35,059 --> 00:09:40,569
+Every angle is clamped inside safe limits.
+The arm moves three degrees per tick,
+
+99
+00:09:40,619 --> 00:09:45,029
+so it glides instead of jumping. And
+the Arduino checks the limits again,
+
+100
+00:09:45,079 --> 00:09:48,709
+in its own code. Two
+locks on the same door.
+
+101
+00:09:49,602 --> 00:09:55,292
+But notice the limit. A checkpoint stops
+dangerous plans. It can't tell that a valid
+
+102
+00:09:55,342 --> 00:10:00,592
+plan is the wrong one, like our spoon in the
+tray. That's why we test, and why people
+
+103
+00:10:00,642 --> 00:10:06,372
+stay in charge. The model suggests.
+The code decides. Humans check.
+
+104
+00:10:42,629 --> 00:10:51,739
+No ghost in the machine. A textbook. Sixty-five
+numbers. Attention. 820,801 knobs tuned
+
+105
+00:10:51,789 --> 00:10:58,639
+by practice. A plan, a checkpoint, four
+motors. Every piece built by people.
+
+106
+00:10:58,949 --> 00:11:01,139
+Every piece something you can read.
+
+107
+00:11:02,867 --> 00:11:07,017
+Tok is the bottom rung of a
+very tall ladder. Let's climb.
+
+108
+00:11:07,976 --> 00:11:15,906
+Same recipe, bigger. In 2025, Andrej Karpathy
+released nanochat: one readable codebase
+
+109
+00:11:15,956 --> 00:11:21,406
+that trains a chatbot you can actually talk
+to, in about four hours, for roughly a hundred
+
+110
+00:11:21,456 --> 00:11:23,066
+dollars of rented GPUs.
+
+111
+00:11:24,034 --> 00:11:29,684
+Further up: frontier models like Claude,
+made by Anthropic. Same core idea,
+
+112
+00:11:29,794 --> 00:11:34,404
+a Transformer predicting the next
+token, but trained on vastly more text,
+
+113
+00:11:34,474 --> 00:11:40,804
+on thousands of chips, for months. Grow size,
+data and compute together and performance
+
+114
+00:11:40,854 --> 00:11:46,864
+climbs a predictable curve: scaling laws.
+Then the second school: human feedback and
+
+115
+00:11:46,914 --> 00:11:53,604
+a written constitution. Add tools (search,
+code, even a computer screen) and it can plan,
+
+116
+00:11:53,654 --> 00:12:00,144
+act, check its work and try again. An agent.
+Bigger rungs need serious electricity.
+
+117
+00:12:00,454 --> 00:12:01,984
+That's our data-centre film.
+
+118
+00:12:02,818 --> 00:12:11,008
+Robots climb too. Our arm knew ten fixed
+spots. Next rung: eyes. The open-source SO-101
+
+119
+00:12:11,058 --> 00:12:19,801
+arm from Hugging Face can be built for about $130.
+SmolVLA, a 450-million-parameter vision-language-action
+
+120
+00:12:20,458 --> 00:12:25,148
+model, looks through a camera, reads
+your instruction and outputs movements.
+
+121
+00:12:25,598 --> 00:12:29,228
+And in fleets, one robot's
+practice can teach them all.
+
+122
+00:12:30,082 --> 00:12:38,432
+One recipe across all of AI: data, a network,
+a goal, feedback. So the real question
+
+123
+00:12:38,482 --> 00:12:40,772
+is: what do we point it at?
+
+124
+00:12:42,245 --> 00:12:48,515
+Understanding gives you something fear never
+can: proportion. A bubble is when prices
+
+125
+00:12:48,565 --> 00:12:53,515
+and promises float far above what something
+can really do, because people react to a
+
+126
+00:12:53,565 --> 00:12:59,375
+story instead of understanding it. Panic and
+hype both inflate them, and reality pops
+
+127
+00:12:59,425 --> 00:13:04,015
+them. Know what's in the box, and
+you value it for what it really is.
+
+128
+00:13:04,781 --> 00:13:11,211
+Aimed well, it can lift everyone. AlphaFold
+predicted the shapes of over 200 million
+
+129
+00:13:11,261 --> 00:13:17,211
+proteins and gave them away free, to more
+than three million researchers in over 190
+
+130
+00:13:17,261 --> 00:13:21,511
+countries. Years of lab
+work, shared with everyone.
+
+131
+00:13:22,380 --> 00:13:29,910
+In 2025, India texted AI monsoon forecasts to
+about 38 million farmers, up to four weeks
+
+132
+00:13:29,960 --> 00:13:35,490
+ahead. When the rains stalled for weeks, the
+forecast saw it coming, and helped farmers
+
+133
+00:13:35,540 --> 00:13:37,030
+decide when to plant.
+
+134
+00:13:37,889 --> 00:13:44,259
+Which way do we steer it? Our tiny build
+holds the rules. Right-size it: Tok ran on a
+
+135
+00:13:44,309 --> 00:13:50,099
+laptop, so use the smallest model that does
+the job. Keep a checkpoint: AI suggests;
+
+136
+00:13:50,149 --> 00:13:57,079
+rules and people decide. Make it checkable:
+open, tested, readable. Aim it at shared
+
+137
+00:13:57,129 --> 00:14:03,439
+problems: food, health, climate, learning.
+And share the gains, in every language.
+
+138
+00:14:04,448 --> 00:14:10,198
+And one rule just for you. Every choice
+compounds, even the choice to do nothing.
+
+139
+00:14:10,688 --> 00:14:15,998
+Freezing in fear is a decision too, and it
+quietly works against you. Put that energy
+
+140
+00:14:16,048 --> 00:14:21,078
+into a skill that's in high demand and
+short supply, and your value can compound.
+
+141
+00:14:21,628 --> 00:14:24,498
+You've already started.
+You just built one.
+
+142
+00:14:26,162 --> 00:14:33,372
+Win-win means AI that grows the pie. More
+discoveries. Safer harvests. Patient tutors.
+
+143
+00:14:33,702 --> 00:14:38,472
+Robots taking the dull and dangerous jobs,
+so people do more of the human ones.
+
+144
+00:14:38,702 --> 00:14:44,852
+It isn't automatic. It's a design choice.
+And now you know how the design works.
+
+145
+00:14:46,432 --> 00:14:52,942
+The box was never the monster. It was a
+mirror. It learns from us… so let's teach it
+
+146
+00:14:52,992 --> 00:14:59,202
+well. Don't fear AI. And by the
+way… this video was made with AI.
+
+147
+00:14:59,608 --> 00:15:01,079
+TOK: Bye!
+
