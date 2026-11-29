@@ -34,7 +34,6 @@ the arm moves at most 3° per tick, and the Arduino checks the limits again. A c
 ## Files from the film
 
 `train.log`, `robot_train_v1.log`, `robot_train_v2.log`, `robot_train.log`: the real runs, including versions 1 and 2 that made mistakes.
-`Dont_Fear_AI_captions_en.srt`: English captions for the video.
 
 ## Credits
 
